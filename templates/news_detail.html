@@ -1,0 +1,30 @@
+{% extends 'flatpages/default.html' %}
+
+{% block title %}
+{{ post.title }}
+{% endblock title %}
+
+{% block content %}
+
+<h1>{{ post.title }}</h1>
+
+
+<!-- Показываем тип поста -->
+<p>
+    <strong>Тип:</strong>
+        🗞️ Новость
+
+</p>
+
+<!-- Информация о посте -->
+<div class="post-info">
+    <p><strong>Автор:</strong> {{ post.author.user.username }}</p>
+    <p><strong>Дата публикации:</strong> {{ post.created_at|date:"d.m.Y H:i" }}</p>
+    <p><strong>Рейтинг:</strong> {{ post.rating }}</p>
+    <p><strong>Содержание поста:</strong> {{ post.text|linebreaks }}</p>
+</div>
+
+<!-- Ссылка назад -->
+<a href="{% url 'news_list' %}">← Назад к списку</a>
+
+{% endblock content %}

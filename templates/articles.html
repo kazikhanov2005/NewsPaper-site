@@ -1,0 +1,76 @@
+{% extends 'flatpages/default.html' %}
+
+{% load custom_filters %}
+
+{% load custom_tags %}
+
+{% block title%}
+Posts
+{% endblock title %}
+
+{% block content %}
+
+    <form action="" method="get">
+       {{ filterset.form.as_p }}
+       <input type="submit" value="Найти" />
+   </form>
+
+    <h3>{% current_time '%b %d %Y' %} </h3>
+    <h3> {{ next_sale|default_if_none:"Чуть позже сообщим о распродаже!" }}</h3>
+    {{ news }}
+
+
+    <h3>Кол-во новостоей {{ articles|length }}</h3><br>
+
+
+
+<center>
+        <table>
+            <tr>
+                <td>Номер</td>
+                <td>Заголовок</td>
+                <td>Дата публикации</td>
+                <td>Текст</td>
+
+            </tr>
+
+
+
+            {% for article in articles %}
+            {% if article.post_type == 'AR' %}
+                <tr>
+                    <td>{{ article.title|edit_bad_word }} </td>
+                    <td>{{ article.created_at|date:'d.m.Y H:i' }} </td>
+                    <td>{{ article.text|truncatewords:20|edit_bad_word }} </td>
+                    <td>{{ article.title|currency:"usd" }}</td>
+                </tr>
+            {% endif %}
+            {% endfor %}
+
+        </table>
+</center>
+
+
+    {# Добавляем пагинацию на страницу #}
+
+   {# Информация о предыдущих страницах #}
+   {% if page_obj.has_previous %}
+       <a href="?{% url_replace page=1 %}">1</a>
+       {% if page_obj.previous_page_number != 1 %}
+           ...
+           <a href="?{% url_replace page=page_obj.previous_page_number %}">{{ page_obj.previous_page_number }}</a>
+       {% endif %}
+   {% endif %}
+
+   {# Информация о текущей странице #}
+   {{ page_obj.number }}
+
+   {# Информация о следующих страницах #}
+   {% if page_obj.has_next %}
+       <a href="?{% url_replace page=page_obj.next_page_number %}">{{ page_obj.next_page_number }}</a>
+       {% if paginator.num_pages != page_obj.next_page_number %}
+           ...
+           <a href="{% url_replace page=page_obj.paginator.num_pages %}">{{ page_obj.paginator.num_pages }}</a>
+       {% endif %}
+   {% endif %}
+{% endblock content %}
